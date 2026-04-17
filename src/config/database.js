@@ -22,11 +22,13 @@ const sequelize = new Sequelize(
 const connectDB = async () => {
   try {
     await sequelize.authenticate();
-    console.log("✅ Conexión a PostgreSQL establecida correctamente.");
+    console.log("Conexion a PostgreSQL establecida correctamente.");
+    // Importar modelos con asociaciones
+    require("../models/index");
     await sequelize.sync({ alter: true });
-    console.log("✅ Modelos sincronizados con la base de datos.");
+    console.log("Modelos sincronizados con la base de datos.");
   } catch (error) {
-    console.error("❌ Error al conectar con la base de datos:", error.message);
+    console.error("Error al conectar con la base de datos:", error.message);
     process.exit(1);
   }
 };
